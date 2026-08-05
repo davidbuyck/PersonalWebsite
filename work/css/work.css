@@ -114,7 +114,7 @@
 /* Reuse your featured card style but keep it compact */
 .featuredGrid{
   display:grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-top: 14px;
 }
@@ -144,7 +144,8 @@
   background:#0b1f47;
 }
 
-.featuredThumb img{
+.featuredThumb img,
+.featuredThumb video{
   width:100%;
   height:auto;
   aspect-ratio: 16 / 9;
@@ -153,19 +154,20 @@
   display:block;
 }
 
-.featuredPlay{
-  position:absolute;
-  left:14px; bottom:14px;
-  width:46px; height:46px;
-  border-radius: 16px;
-  background: rgba(7,17,38,.75);
-  border: 1px solid rgba(255,255,255,.18);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color: rgba(232,238,252,.98);
-  font-weight: 900;
-  box-shadow: 0 14px 35px rgba(0,0,0,.35);
+.featuredThumb video{
+  background:#050b18;
+}
+
+.videoCard{
+  cursor:default;
+}
+
+.featuredVideo{
+  outline:none;
+}
+
+.featuredVideo:focus-visible{
+  box-shadow: inset 0 0 0 3px rgba(47,111,227,.75);
 }
 
 .featuredBody{padding: 14px 16px 16px;}
@@ -179,10 +181,17 @@
 }
 
 /* Responsive */
+@media (max-width: 1100px){
+  .featuredGrid{grid-template-columns: repeat(2, 1fr);}
+}
+
 @media (max-width: 980px){
   .capGrid{grid-template-columns: 1fr;}
-  .featuredGrid{grid-template-columns: 1fr;}
   .miniCta{align-items:flex-start;}
+}
+
+@media (max-width: 720px){
+  .featuredGrid{grid-template-columns: 1fr;}
 }
 
 .navlinks a[aria-current="page"]{
