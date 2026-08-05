@@ -1,5 +1,10 @@
 // work/js/work.js
 
+
+// =========================================================
+// Project filters
+// =========================================================
+
 const projectFilterButtons = Array.from(
   document.querySelectorAll('#projects .filterBtn')
 )
@@ -7,6 +12,7 @@ const projectFilterButtons = Array.from(
 const projectCards = Array.from(
   document.querySelectorAll('#projects .projectCard')
 )
+
 
 const setProjectFilter = (name) => {
   projectFilterButtons.forEach(button => {
@@ -29,18 +35,22 @@ const setProjectFilter = (name) => {
   })
 }
 
+
 projectFilterButtons.forEach(button => {
   button.addEventListener('click', () => {
     setProjectFilter(button.dataset.filter)
   })
 })
 
+
 if (projectFilterButtons.length > 0) {
   setProjectFilter('all')
 }
 
 
+// =========================================================
 // Starting points
+// =========================================================
 
 const startButtons = Array.from(
   document.querySelectorAll('.startBtn')
@@ -51,10 +61,14 @@ const startDesc = document.getElementById('startDesc')
 const startList = document.getElementById('startList')
 const startOutcome = document.getElementById('startOutcome')
 
+
 const STARTING_POINTS = {
   scratch: {
     title: 'Build a product from scratch',
-    desc: 'From zero to shipped: architecture, UI, data, and delivery.',
+
+    desc:
+      'From zero to shipped: architecture, UI, data, and delivery.',
+
     includes: [
       'Scope and success metrics',
       'System architecture + data model',
@@ -62,13 +76,18 @@ const STARTING_POINTS = {
       'Build, test, packaging, deployment',
       'Instrumentation, iteration, hardening'
     ],
+
     outcome:
       'A production-grade product baseline you can iterate on: correct, fast, and operable.'
   },
 
+
   prototype: {
     title: 'Prototype to validate an idea',
-    desc: 'De-risk the concept quickly with a real interactive artifact.',
+
+    desc:
+      'De-risk the concept quickly with a real interactive artifact.',
+
     includes: [
       'Rapid UI and workflow exploration',
       'Clickable / runnable prototype',
@@ -76,14 +95,18 @@ const STARTING_POINTS = {
       'User feedback loop and iteration',
       'Clear next-step plan to production'
     ],
+
     outcome:
       'A real prototype you can show, test, and use to make a confident go/no-go decision.'
   },
 
+
   upgrade: {
     title: 'Upgrade performance + UX',
+
     desc:
       'Fix pain points, remove latency, and improve usability without breaking what works.',
+
     includes: [
       'Profiling and bottleneck analysis',
       'UX cleanup and workflow simplification',
@@ -91,14 +114,18 @@ const STARTING_POINTS = {
       'Stability improvements + guardrails',
       'Targeted feature improvements'
     ],
+
     outcome:
       'A faster, clearer product that feels modern and holds up under real usage.'
   },
 
+
   integrate: {
     title: 'Integrate with existing systems',
+
     desc:
       'Connect your product to the systems it must live inside.',
+
     includes: [
       'API design and integration strategy',
       'Data mapping and access layers',
@@ -106,14 +133,18 @@ const STARTING_POINTS = {
       'Reliability, retries, monitoring',
       'Deployment and environment hardening'
     ],
+
     outcome:
       'A connected system that is reliable in production and easy to operate.'
   },
 
+
   automate: {
     title: 'Automate a manual workflow',
+
     desc:
       'Remove repetitive work with reliable tooling and orchestration.',
+
     includes: [
       'Workflow mapping + failure modes',
       'Automation tooling or workflow engine',
@@ -121,10 +152,12 @@ const STARTING_POINTS = {
       'CI/CD and release automation',
       'Monitoring and operational dashboards'
     ],
+
     outcome:
       'A workflow that runs reliably with fewer steps, fewer mistakes, and better throughput.'
   }
 }
+
 
 const setStartingPoint = (key) => {
   startButtons.forEach(button => {
@@ -157,11 +190,14 @@ const setStartingPoint = (key) => {
 
     data.includes.forEach(item => {
       const listItem = document.createElement('li')
+
       listItem.textContent = item
+
       startList.appendChild(listItem)
     })
   }
 }
+
 
 startButtons.forEach(button => {
   button.addEventListener('click', () => {
@@ -169,12 +205,15 @@ startButtons.forEach(button => {
   })
 })
 
+
 if (startButtons.length > 0) {
   setStartingPoint('scratch')
 }
 
 
+// =========================================================
 // Product-line filters
+// =========================================================
 
 const lineFilterButtons = Array.from(
   document.querySelectorAll('.lineFilters .filterBtn')
@@ -183,6 +222,7 @@ const lineFilterButtons = Array.from(
 const lineCards = Array.from(
   document.querySelectorAll('.lineCard')
 )
+
 
 const setLineFilter = (name) => {
   lineFilterButtons.forEach(button => {
@@ -206,29 +246,100 @@ const setLineFilter = (name) => {
   })
 }
 
+
 lineFilterButtons.forEach(button => {
   button.addEventListener('click', () => {
     setLineFilter(button.dataset.line)
   })
 })
 
+
 if (lineFilterButtons.length > 0) {
   setLineFilter('all')
 }
 
 
+// =========================================================
 // Featured videos
+// =========================================================
 
 const featuredVideos = Array.from(
-  document.querySelectorAll('.featuredThumb video')
+  document.querySelectorAll('.featuredVideo')
 )
 
+
 featuredVideos.forEach(video => {
+
+  /*
+    Pause the other demonstration videos when a new one starts.
+    This prevents multiple audio tracks from playing at once.
+  */
+
   video.addEventListener('play', () => {
     featuredVideos.forEach(otherVideo => {
-      if (otherVideo !== video && !otherVideo.paused) {
+      if (
+        otherVideo !== video &&
+        !otherVideo.paused
+      ) {
         otherVideo.pause()
       }
     })
   })
+
+
+  /*
+    Add a CSS state to the parent card while a video is playing.
+    This can be used later for custom styling or overlays.
+  */
+
+  video.addEventListener('play', () => {
+    const card = video.closest('.videoCard')
+
+    if (card) {
+      card.classList.add('isPlaying')
+    }
+  })
+
+
+  /*
+    Remove the playing state when the video pauses.
+  */
+
+  video.addEventListener('pause', () => {
+    const card = video.closest('.videoCard')
+
+    if (card) {
+      card.classList.remove('isPlaying')
+    }
+  })
+
+
+  /*
+    Return the card to its normal state when playback finishes.
+  */
+
+  video.addEventListener('ended', () => {
+    const card = video.closest('.videoCard')
+
+    if (card) {
+      card.classList.remove('isPlaying')
+    }
+  })
+
+
+  /*
+    Report video-loading failures in the browser console.
+    This will help identify incorrect R2 URLs or encoding issues.
+  */
+
+  video.addEventListener('error', () => {
+    const source = video.querySelector('source')
+    const sourceUrl = source ? source.src : 'Unknown video source'
+
+    console.error(
+      `Unable to load featured video: ${sourceUrl}`,
+      video.error
+    )
+  })
+
 })
