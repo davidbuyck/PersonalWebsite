@@ -1,561 +1,186 @@
-<!-- work/index.html -->
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selected Work | David Buyck</title>
+  <meta name="description" content="Explore David Buyck’s work in autonomous medical robotics, cardiac imaging and electrophysiology, including selected projects from AstrumArc.">
+  <meta name="theme-color" content="#050809">
+  <link rel="canonical" href="https://davidbuyck.com/work/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=c34a15c6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Selected Work | David Buyck">
+  <meta property="og:description" content="Explore David Buyck’s work in autonomous medical robotics, cardiac imaging and electrophysiology, including selected projects from AstrumArc.">
+  <meta property="og:url" content="https://davidbuyck.com/work/">
+  <meta property="og:image" content="https://davidbuyck.com/img/heart-share.jpg">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="A computational heart model, concept artwork">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" href="../fonts/manrope-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css?v=2d5b216c">
+  <link rel="stylesheet" href="css/work.css?v=acab99d8">
+  <script src="../js/main.js?v=5371713f" defer></script>
 
-  <title>David Buyck | Work</title>
-
-  <meta
-    name="description"
-    content="David Buyck - selected work and product capabilities across web, mobile, data, AI, real-time systems, and XR. Full product lines at AstrumArc."
-  />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="../css/styles.css" />
-  <link rel="stylesheet" href="css/work.css" />
-
-  <link
-    rel="preload"
-    as="image"
-    href="../img/DavidCosmosHero.webp"
-    type="image/webp"
-    fetchpriority="high"
-  >
 </head>
-
-<body>
-
-  <header class="topbar">
-    <div class="wrap">
-
-      <div class="nav">
-
-        <a class="brand" href="/">
-          <img
-            class="brandLogo"
-            src="../img/DavidLogo.webp"
-            alt="David Buyck"
-            width="160"
-            height="50"
-          >
-
-          <div class="brandName"></div>
-        </a>
-
-        <nav class="navlinks" aria-label="Primary">
-          <a href="/">Home</a>
-          <a href="/work/" aria-current="page">Work</a>
-        </nav>
-
-        <div class="navcta">
-
-          <button
-            class="hamburger"
-            id="hamburger"
-            aria-label="Open menu"
-            aria-expanded="false"
-          >
-            <span></span>
-          </button>
-
-          <a
-            class="btn primary"
-            href="https://astrumarc.com/products/"
-          >
-            Visit AstrumArc
-          </a>
-
-        </div>
-      </div>
-
-      <div
-        class="mobilemenu"
-        id="mobilemenu"
-        aria-label="Mobile menu"
-      >
-        <a href="/">Home</a>
-      </div>
-
+<body id="top" class="archive">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a class="brand" href="../" aria-label="David Buyck home"><img src="../img/db.svg?v=43966c7c" alt="David Buyck" width="54" height="36"></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../#robotics">Robotics</a>
+        <a href="../#vision">Vision</a>
+        <a href="#top" aria-current="page">Work</a>
+        <a href="../#about">About</a>
+      </nav>
+      <a class="pill contact-link" href="#contact">Get in touch <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
     </div>
   </header>
-
-
-  <main id="top">
-
-    <section class="heroDark heroBgImage heroBgWork">
-      <div class="wrap">
-
-        <div class="heroGrid">
-          <div class="heroCopy">
-
-            <div class="kicker">
-              <span class="dot"></span>
-              Work • Product systems
-            </div>
-
-            <h1>
-              Work
-              <br>
-
-              <span class="em">
-                End-to-end software across AI, intelligent systems,
-                real-time computing, and XR
-              </span>
-            </h1>
-
-            <p class="sub">
-              This page is a short overview of what I build and how I operate.
-              For full product lines, examples, and entry points, use AstrumArc.
-            </p>
-
-            <div class="heroActions">
-              <a
-                class="btn primary"
-                href="https://astrumarc.com/products/"
-              >
-                Explore product lines
-              </a>
-            </div>
-
-            <div class="heroTags" aria-label="Focus areas">
-              <span class="tag">Artificial Intelligence</span>
-              <span class="tag">Intelligent Systems</span>
-              <span class="tag">Automation</span>
-              <span class="tag">Real-time Systems</span>
-              <span class="tag">Computer Vision</span>
-              <span class="tag">XR &amp; Simulation</span>
-            </div>
-
+  <main id="main">
+    <section class="work-intro" id="robotics" aria-labelledby="focus">
+      <div class="wrap focus-grid">
+        <div>
+          <p class="eyebrow"><a href="../">David Buyck</a> / Selected work</p>
+          <h1 id="focus">Autonomous robotic procedures<span>.</span></h1>
+          <p class="body-text">I build intelligent systems for medicine. My work spans autonomous cardiac imaging, robotic simulation and the tools physicians use to direct complex autonomous procedures.</p>
+          <div class="actions">
+            <a class="pill primary" href="#approach">My approach <svg class="icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a href="#projects" class="more-work">Browse projects <svg class="icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
         </div>
-
+        <!-- A public robotics video can replace the figure below. Keep its setting clear in the caption.
+        <figure class="robotics-film">
+          <video controls playsinline preload="none" poster="../img/motion.webp" aria-label="Robotic guidance demonstration">
+            <source src="../media/robotics.mp4" type="video/mp4">
+          </video>
+          <figcaption>Medical robotics &nbsp;/&nbsp; Demonstration</figcaption>
+        </figure>
+        -->
+        <figure class="focus-figure">
+          <img src="../img/heart.webp" srcset="../img/heart-sm.webp 840w, ../img/heart.webp 1536w" sizes="(max-width:760px) 100vw, 55vw" width="1536" height="1024" fetchpriority="high" alt="Concept illustration of a robotic instrument over a digital model of the heart">
+          <figcaption>Concept study &nbsp;/&nbsp; Robotic guidance</figcaption>
+        </figure>
       </div>
     </section>
 
-
-    <div class="pageLight">
-      <div class="wrap">
-
-        <!-- Capabilities -->
-        <section class="section" id="capabilities">
-
-          <h2 class="midTitle">What I build</h2>
-
-          <p class="midSub">
-            Representative product types and technical systems I design,
-            develop, and deploy. The complete catalog lives on AstrumArc.
-          </p>
-
-          <div class="capGrid">
-
-            <div class="capCard">
-              <div class="capTitle">Intelligent Systems</div>
-
-              <div class="capText">
-                Decision support, simulation-driven reasoning, automation,
-                optimization, and software that adapts to complex workflows.
-              </div>
-
-              <div class="capTags">
-                <span class="chip">Decision Support</span>
-                <span class="chip">Automation</span>
-                <span class="chip">Optimization</span>
-              </div>
-            </div>
-
-
-            <div class="capCard">
-              <div class="capTitle">XR + Simulation</div>
-
-              <div class="capText">
-                Physics-driven interaction, immersive training, multi-user
-                collaboration, and cross-device deployment.
-              </div>
-
-              <div class="capTags">
-                <span class="chip">XR</span>
-                <span class="chip">Simulation</span>
-                <span class="chip">Multi-user</span>
-              </div>
-            </div>
-
-
-            <div class="capCard">
-              <div class="capTitle">Artificial Intelligence</div>
-
-              <div class="capText">
-                LLM integration, AI agents, retrieval systems, intelligent
-                assistants, model orchestration, and AI-powered workflows.
-              </div>
-
-              <div class="capTags">
-                <span class="chip">LLMs</span>
-                <span class="chip">Agents</span>
-                <span class="chip">Generative AI</span>
-              </div>
-            </div>
-
-
-            <div class="capCard">
-              <div class="capTitle">Computer Vision</div>
-
-              <div class="capText">
-                Medical image processing, segmentation, object detection,
-                registration, tracking, and 3D reconstruction.
-              </div>
-
-              <div class="capTags">
-                <span class="chip">Vision</span>
-                <span class="chip">3D Imaging</span>
-                <span class="chip">Tracking</span>
-              </div>
-            </div>
-
-
-            <div class="capCard">
-              <div class="capTitle">Real-time Systems</div>
-
-              <div class="capText">
-                Low-latency visualization, streaming data, synchronized state,
-                and high-performance interactive software.
-              </div>
-
-              <div class="capTags">
-                <span class="chip">Streaming</span>
-                <span class="chip">Low Latency</span>
-                <span class="chip">Real-Time</span>
-              </div>
-            </div>
-
-
-            <div class="capCard">
-              <div class="capTitle">Mobile Apps</div>
-
-              <div class="capText">
-                Native and cross-platform applications with offline support,
-                AR experiences, synchronization, and polished UX.
-              </div>
-
-              <div class="capTags">
-                <span class="chip">iOS</span>
-                <span class="chip">Android</span>
-                <span class="chip">AR</span>
-              </div>
-            </div>
-
-
-            <div class="capCard">
-              <div class="capTitle">Desktop + Device Tools</div>
-
-              <div class="capText">
-                Cross-platform software, hardware integration, deployment
-                pipelines, and performance-focused desktop applications.
-              </div>
-
-              <div class="capTags">
-                <span class="chip">Windows</span>
-                <span class="chip">macOS</span>
-                <span class="chip">Linux</span>
-              </div>
-            </div>
-
-
-            <div class="capCard">
-              <div class="capTitle">Data + Analytics</div>
-
-              <div class="capText">
-                Data pipelines, validation, APIs, analytics dashboards,
-                and actionable insights from complex datasets.
-              </div>
-
-              <div class="capTags">
-                <span class="chip">Data</span>
-                <span class="chip">Analytics</span>
-                <span class="chip">APIs</span>
-              </div>
-            </div>
-
-
-            <div class="capCard">
-              <div class="capTitle">Product Web Apps</div>
-
-              <div class="capText">
-                Modern web platforms, portals, dashboards, authentication,
-                billing, and scalable cloud-connected applications.
-              </div>
-
-              <div class="capTags">
-                <span class="chip">Web</span>
-                <span class="chip">Cloud</span>
-                <span class="chip">Dashboards</span>
-              </div>
-            </div>
-
-          </div>
-
-
-          <div class="miniCta">
-
-            <div class="miniCtaCopy">
-              <div class="miniCtaTitle">Want the full map?</div>
-
-              <div class="miniCtaText">
-                The detailed product lines, starting points, and examples
-                live on AstrumArc.
-              </div>
-            </div>
-
-            <div class="miniCtaActions">
-
-              <a
-                class="btn primary"
-                href="https://astrumarc.com/products/"
-              >
-                Go to Products
-              </a>
-
-              <a
-                class="btn ghost"
-                href="https://astrumarc.com/contact/"
-              >
-                Contact
-              </a>
-
-            </div>
-          </div>
-
-        </section>
-
-
-        <!-- Featured demonstrations -->
-        <section class="section" id="proof">
-
-          <h2 class="midTitle">Featured demonstrations</h2>
-
-          <p class="midSub">
-            Three examples spanning medical imaging, electrophysiology
-            education, and procedural cardiac simulation.
-          </p>
-
-          <div class="featuredGrid featuredGridCompact">
-
-            <!-- Echo Simulator -->
-            <article class="featuredCard videoCard">
-
-              <div class="featuredThumb">
-
-                <video
-                  class="featuredVideo"
-                  controls
-                  playsinline
-                  preload="metadata"
-                  poster="../img/EchoSimulator.jpg"
-                  aria-label="Echo Simulator demonstration video"
-                >
-                  <source
-                    src="https://pub-2516bd68705348b1a2c1f1051c102de4.r2.dev/EchoSimulator.mp4"
-                    type="video/mp4"
-                  >
-
-                  Your browser does not support HTML5 video.
-                </video>
-
-              </div>
-
-              <div class="featuredBody">
-
-                <div class="featuredTitle">
-                  Echo Simulator
-                </div>
-
-                <div class="featuredText">
-                  Interactive TTE, TEE, and ICE simulation with anatomy,
-                  physiology, pathology, Doppler imaging, and procedural
-                  guidance.
-                </div>
-
-                <div class="featuredActions">
-                  <a
-                    class="featuredButton featuredButtonPrimary"
-                    href="https://echosimulator.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Explore Echo Simulator
-                  </a>
-                </div>
-
-              </div>
-            </article>
-
-
-            <!-- Electrophysiology Education -->
-            <article class="featuredCard videoCard">
-
-              <div class="featuredThumb">
-
-                <video
-                  class="featuredVideo"
-                  controls
-                  playsinline
-                  preload="metadata"
-                  poster="../img/ElectrophysiologyEducation.jpg"
-                  aria-label="Electrophysiology Education demonstration video"
-                >
-                  <source
-                    src="https://pub-2516bd68705348b1a2c1f1051c102de4.r2.dev/Electrophysiology.mp4"
-                    type="video/mp4"
-                  >
-
-                  Your browser does not support HTML5 video.
-                </video>
-
-              </div>
-
-              <div class="featuredBody">
-
-                <div class="featuredTitle">
-                  Electrophysiology Education
-                </div>
-
-                <div class="featuredText">
-                  Explore cardiac conduction, activation mapping, voltage
-                  mapping, pacing, arrhythmias, and catheter navigation
-                  through interactive visualization.
-                </div>
-
-                <div class="featuredActions">
-                  <a
-                    class="featuredButton featuredButtonPrimary"
-                    href="https://echosimulator.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Explore Echo Simulator
-                  </a>
-                </div>
-
-              </div>
-            </article>
-
-
-            <!-- EP Laboratory -->
-            <article class="featuredCard videoCard">
-
-              <div class="featuredThumb">
-
-                <video
-                  class="featuredVideo"
-                  controls
-                  playsinline
-                  preload="metadata"
-                  poster="../img/EPLaboratory.jpg"
-                  aria-label="EP Laboratory cardiac ablation demonstration video"
-                >
-                  <source
-                    src="https://pub-2516bd68705348b1a2c1f1051c102de4.r2.dev/EPLaboratory.mp4"
-                    type="video/mp4"
-                  >
-
-                  Your browser does not support HTML5 video.
-                </video>
-
-              </div>
-
-              <div class="featuredBody">
-
-                <div class="featuredTitle">
-                  EP Laboratory
-                </div>
-
-                <div class="featuredText">
-                  Practice cardiac ablation workflows using ICE guidance,
-                  electroanatomic mapping, catheter manipulation, pacing,
-                  and procedural simulation.
-                </div>
-
-                <div class="featuredActions">
-                  <a
-                    class="featuredButton featuredButtonSecondary"
-                    href="https://astrumarc.com/contact/"
-                  >
-                    Contact About EP Laboratory
-                  </a>
-                </div>
-
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-
-        <section class="ctaBand" id="cta">
-
-          <h3>Full product lines live on AstrumArc</h3>
-
-          <p>
-            If you are evaluating capabilities, starting points, and examples,
-            go to AstrumArc Products.
-          </p>
-
-          <div class="ctaActions">
-
-            <a
-              class="btn primary"
-              href="https://astrumarc.com/products/"
-            >
-              AstrumArc Products
-            </a>
-
-            <a
-              class="btn ghost"
-              href="https://astrumarc.com/contact/"
-            >
-              Contact
-            </a>
-
-          </div>
-        </section>
-
+    <nav id="projects" aria-labelledby="project-index">
+      <div class="wrap project-links">
+        <p id="project-index" class="eyebrow">Project index</p>
+        <a href="#approach">Systems design</a>
+        <a href="#cardiac">Cardiac simulation</a>
+        <a href="#tracking">Medical robotics</a>
       </div>
+    </nav>
 
-
-      <footer class="footerLight">
-        <div class="wrap">
-
-          <div class="foot">
-
-            <small>
-              © <span id="year">2026</span> AstrumArc. All rights reserved.
-            </small>
-
-            <div class="links">
-              <a href="../#top">Home</a>
-              <a href="https://astrumarc.com/">AstrumArc</a>
-            </div>
-
-          </div>
-
+    <section id="approach" class="section" aria-labelledby="approach-title">
+      <div class="wrap approach-grid">
+        <div>
+          <p class="eyebrow">Systems design</p>
+          <h2 id="approach-title">The physician stays in control<span>.</span></h2>
+          <p class="body-text">A physician should retain full control of an autonomous robotic procedure from start to finish, even if they never need to intervene.</p>
+          <p class="body-text">I design planning and guidance software so physicians can define each step in advance, monitor the procedure in real time, and pause or redirect the robot whenever their clinical judgment calls for it.</p>
+          <p class="body-text"><strong>Our best physicians should be able to practice medicine for as long as they choose. Their hands shouldn’t have the final say.</strong></p>
+          <p class="body-text">Years of practice sharpen a physician’s sense of when to proceed, when to pause and when to change course. I want robotics to ease the physical strain of performing procedures. Fatigue and chronic back, neck or shoulder pain shouldn’t limit how many patients benefit from that judgment in a day or over a career.</p>
+          <a class="text-link" href="#cardiac">Explore cardiac simulation <svg class="icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
-      </footer>
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <div><h3>Computer vision and AI</h3>
+            <p>I’ve trained computer vision models and built applications that bring machine learning and classical AI together.</p></div>
+          </article>
+          <article>
+            <span>02</span>
+            <div><h3>Medical visualization</h3>
+            <p>I’ve turned human heart scans into interactive models and made the electrical activity behind a heartbeat visible in 3D.</p></div>
+          </article>
+          <article>
+            <span>03</span>
+            <div><h3>Real-time computing</h3>
+            <p>I built Echo Simulator so physicians could move a virtual probe and immediately see how their movements change the ultrasound image.</p></div>
+          </article>
+          <article>
+            <span>04</span>
+            <div><h3>Robotic autonomy</h3>
+            <p>I built and demonstrated a cardiac imaging system that could hold a physician’s chosen view of a moving heart valve. I’m now applying that expertise to autonomous robotic procedures in urology.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <div class="wrap portfolio">
+      <section id="cardiac" class="case" aria-labelledby="cardiac-title">
+        <!-- Preserve links to the three former project sections. -->
+        <span id="ep" class="project-anchor" aria-hidden="true"></span>
+        <span id="echo" class="project-anchor" aria-hidden="true"></span>
+        <span id="conduction" class="project-anchor" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Cardiac simulation</p>
+          <h2 id="cardiac-title">One iPad. Two catheters<span>.</span></h2>
+          <p class="body-text">In <strong>EP Laboratory</strong>, I direct two simulated robotic arms from a single iPad. One catheter gives me an ultrasound view of the heart while I use the other to map electrical activity and test ablation sites.</p>
+        </div>
+        <figure>
+          <a class="demo-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7517924235584004096/" target="_blank" rel="noopener" aria-label="Watch the EP Laboratory demo on LinkedIn, 1 minute 8 seconds (opens in a new tab)">
+            <span class="poster">
+              <img loading="lazy" decoding="async" src="../img/robotic-ep.jpg" width="1440" height="1080" alt="Two robotic catheter controls and an ultrasound view in the EP Laboratory simulation">
+              <span class="play-ring"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.7v14.6L19 12z" fill="currentColor" stroke-linejoin="round"/></svg></span>
+            </span>
+            <span class="demo-caption">Watch on LinkedIn <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg> <span>01:08</span></span>
+          </a>
+        </figure>
+        <div>
+          <p class="body-text">I built <strong>Echo Simulator</strong> to show how each turn of the probe changes the ultrasound image. Its <strong>cardiac conduction</strong> model lets you follow an electrical impulse through the heart in 3D as the ECG unfolds.</p>
+          <p class="body-text">Echo Simulator is used on four continents, including at several U.S. institutions that train the next generation of clinicians.</p>
+          <a class="text-link" href="https://echosimulator.com/" target="_blank" rel="noopener">Buy or license Echo Simulator <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </section>
+
+      <section id="tracking" class="case" aria-labelledby="tracking-heading">
+        <div>
+          <p class="eyebrow">Medical robotics</p>
+          <h2 id="tracking-heading">From a physician’s plan to robotic motion<span>.</span></h2>
+          <p class="body-text">In <strong>cardiac imaging</strong>, I built and demonstrated an autonomous system that kept a heart valve in view, beat after beat.</p>
+          <p class="body-text">In <strong>electrophysiology</strong>, I built EP Laboratory and successfully coordinated two simulated robotic arms for imaging, mapping and ablation.</p>
+          <p class="body-text">My current focus in medical robotics is <strong>urology</strong>.</p>
+          <a class="text-link" href="#approach">My approach to autonomy <svg class="icon up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <figure class="arm-study">
+          <img loading="lazy" decoding="async" src="../img/kuka-lbr-med.webp" srcset="../img/kuka-lbr-med-sm.webp 720w, ../img/kuka-lbr-med.webp 1254w" sizes="(max-width: 640px) 88vw, (max-width: 900px) 560px, (max-width: 1660px) 43vw, 710px" width="1254" height="1254" alt="A single white KUKA medical robot arm with silver joints and a bare circular tool mount">
+          <figcaption>Medical robotic arm &nbsp;/&nbsp; Illustration</figcaption>
+        </figure>
+      </section>
     </div>
   </main>
-
-
-  <script src="../js/main.js"></script>
-  <script src="js/work.js"></script>
-
+  <footer id="contact" aria-labelledby="connect">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <h2 id="connect">Let’s talk<span>.</span></h2>
+        </div>
+        <div>
+          <p>I’d love to hear from clinicians, engineers, and founders working on autonomous procedures, AI, or medical devices.</p>
+          <div class="email-line">
+            <a class="email" href="mailto:david@astrumarc.com">david@astrumarc.com <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <button class="copy icon-btn js-only" type="button" aria-label="Copy email address" title="Copy email address"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="13" rx="2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v10A1.5 1.5 0 0 0 5 15.5h.5"/></svg><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></button>
+            <span class="copy-status" role="status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-row">
+        <a class="brand" href="../" aria-label="David Buyck home"><img src="../img/db.svg?v=43966c7c" alt="David Buyck" width="54" height="36"></a>
+        <small>© <span data-year>2026</span> David Buyck</small>
+        <div class="channels">
+          <a href="https://www.linkedin.com/in/david-b-97106450" target="_blank" rel="noopener">LinkedIn <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=vrVNoZYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://astrumarc.com/" target="_blank" rel="noopener">AstrumArc <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <a class="icon-btn to-top" href="#top" aria-label="Back to top"><svg class="icon up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
