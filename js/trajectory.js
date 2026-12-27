@@ -7,6 +7,14 @@
   const terrain = document.createElement('canvas');
   const grid = terrain.getContext('2d');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const figure = canvas.closest('figure');
+  const buttons = Array.from(figure.querySelectorAll('[data-mode]'));
+  const captions = figure.querySelectorAll('[data-caption]');
+  const toggle = document.getElementById('motion-toggle');
+  // The drawing and its controls share one clock, measured in visible seconds.
+  const duration = { map: 4, plan: 4, guide: 6.5 };
+  const hold = 0.55;
+  const preview = { map: 0.5, plan: 1, guide: 0.61 };
   const tau = Math.PI * 2;
   const segments = 240;
   const rows = 88;
@@ -14,7 +22,27 @@
   let route, trace, line;
   let width = 0, height = 0, unit = 1;
   let time = 0, frame, last;
-  let visible = false;
+  let visible = false, paused = reduced.matches;
+  let stageIndex = 0, showPreview = paused;
+
+  function selectStage(index) {
+    stageIndex = index;
+    time = 0;
+    showPreview = paused;
+    const stage = buttons[index].dataset.mode;
+    canvas.dataset.stage = stage;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    captions.forEach(caption => caption.hidden = caption.dataset.caption !== stage);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    if (!paused) showPreview = false;
+    canvas.dataset.paused = String(paused);
+    toggle.classList.toggle('paused', paused);
+    toggle.setAttribute('aria-label', paused ? 'Play simulation' : 'Pause simulation');
+    refresh();
+  }
 
   // Layer ridgelines on a plane, rotate it and project from above its near edge.
   function project(u, v) {
@@ -60,7 +88,7 @@
     c.fill();
   }
 
-  // Cache the surface and planned path. Only the active scan or guide moves.
+  // Cache the surface and the complete planned path until the canvas resizes.
   function buildTerrain() {
     const sample = deviation => Array.from({ length: segments + 1 }, (_, i) => {
       const t = i / segments;
@@ -141,22 +169,34 @@
     grid.restore();
   }
 
-  function drawRoute(guide) {
+  function drawRoute(guide, progress) {
+    // Keep the final segment valid when the tip reaches the endpoint.
+    const index = Math.min(segments - 1, Math.floor(progress * segments));
+    const mix = progress * segments - index;
+    const position = points => ({
+      x: points[index].x * (1 - mix) + points[index + 1].x * mix,
+      y: points[index].y * (1 - mix) + points[index + 1].y * mix
+    });
+    const target = position(route);
+    const planned = guide ? line : path(route.slice(0, index + 1));
+    if (!guide) planned.lineTo(target.x, target.y);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = 'rgba(34,239,242,.18)';
     ctx.lineWidth = 8 * unit;
-    ctx.stroke(line);
+    ctx.stroke(planned);
     ctx.strokeStyle = '#abfffa';
     ctx.lineWidth = 1.9 * unit;
-    ctx.stroke(line);
+    ctx.stroke(planned);
     if (!guide) {
       ctx.setLineDash([2 * unit, 12 * unit]);
       ctx.lineDashOffset = -time * 22 * unit;
       ctx.lineWidth = 3.6 * unit;
       ctx.strokeStyle = '#fff';
-      ctx.stroke(line);
+      ctx.stroke(planned);
       ctx.setLineDash([]);
+      glow(ctx, target.x, target.y, 21 * unit, '#5cfcff');
+      disc(ctx, target.x, target.y, 3.6 * unit, '#fff');
     }
     for (const { x, y } of [route[0], route[segments]]) {
       glow(ctx, x, y, 23 * unit, 'rgba(44,235,239,.65)');
@@ -168,19 +208,11 @@
     }
     if (!guide) return;
 
-    const t = (0.61 + time / 10) % 1;
-    const index = Math.floor(t * segments);
-    const mix = t * segments - index;
-    const position = points => ({
-      x: points[index].x * (1 - mix) + points[index + 1].x * mix,
-      y: points[index].y * (1 - mix) + points[index + 1].y * mix
-    });
-    const target = position(route);
     const {x, y} = position(trace);
     const start = Math.max(0, index - 78);
     const trail = path(trace.slice(start, index + 1));
     trail.lineTo(x, y);
-    ctx.globalAlpha = Math.min(1, 24 * t, 24 * (1 - t));
+    ctx.globalAlpha = Math.min(1, 24 * progress);
     ctx.lineWidth = 2.6 * unit;
     const gradient = ctx.createLinearGradient(trace[start].x, trace[start].y, x, y);
     gradient.addColorStop(0, 'rgba(255,173,96,0)');
@@ -211,12 +243,14 @@
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(terrain, 0, 0, width, height);
     const stage = canvas.dataset.stage;
+    const progress = showPreview ? preview[stage] : Math.min(1, time / duration[stage]);
     if (stage !== 'map') {
-      drawRoute(stage !== 'plan');
+      drawRoute(stage === 'guide', progress);
       return;
     }
-    const sweep = path(scan(Math.sin(time * 0.85) * 0.68));
+    const sweep = path(scan(-0.82 * Math.cos(progress * Math.PI)));
     ctx.save();
+    ctx.globalAlpha = Math.min(1, (duration.map + hold - time) / hold);
     ctx.globalCompositeOperation = 'source-atop';
     ctx.strokeStyle = 'rgba(51,246,244,.23)';
     ctx.lineWidth = 12 * unit;
@@ -231,6 +265,9 @@
     if (now - last >= 1000 / 30 - 1) {
       time += Math.min(100, now - last) / 1000;
       last = now;
+      if (time >= duration[canvas.dataset.stage] + hold) {
+        selectStage((stageIndex + 1) % buttons.length);
+      }
       draw();
     }
     frame = requestAnimationFrame(animate);
@@ -238,7 +275,7 @@
 
   function refresh() {
     cancelAnimationFrame(frame);
-    if (!visible || document.hidden) return;
+    if (document.hidden) return;
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -253,19 +290,24 @@
       buildTerrain();
     }
     draw();
-    if (canvas.dataset.paused === 'true' || (!canvas.dataset.paused && reduced.matches)) return;
+    if (!visible || paused) return;
     last = performance.now();
     frame = requestAnimationFrame(animate);
   }
 
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  document.documentElement.classList.add('has-canvas');
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    selectStage(index);
     refresh();
-  }).observe(canvas);
+  }));
+  toggle.addEventListener('click', () => setPaused(!paused));
+  reduced.addEventListener('change', event => setPaused(event.matches));
+  selectStage(0);
+  setPaused(reduced.matches);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+    refresh();
+  }, { threshold: 0.25 }).observe(canvas);
   new ResizeObserver(refresh).observe(canvas);
-  new MutationObserver(refresh).observe(canvas, {
-    attributes: true, attributeFilter: ['data-stage', 'data-paused']
-  });
   document.addEventListener('visibilitychange', refresh);
-  reduced.addEventListener('change', refresh);
 })();

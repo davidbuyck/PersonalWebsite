@@ -63,52 +63,73 @@
   const gallery = one('.concepts');
   if (gallery) {
     const slides = all('.art', gallery);
-    let index = 0, touch;
+    const toggle = one('#gallery-toggle', gallery);
+    const caption = one('.figure-caption', gallery);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0, touch, timer;
+    let paused = reduce.matches;
+    let inView = true;
+
+    // A manual change also gives the new illustration a full two seconds.
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && inView && !document.hidden && !touch) {
+        timer = setTimeout(() => shiftBy(1), 2000);
+      }
+    }
+    function setPaused(value) {
+      paused = value;
+      toggle.classList.toggle('paused', paused);
+      toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      caption.setAttribute('aria-live', paused ? 'polite' : 'off');
+      schedule();
+    }
     function shiftBy(amount) {
       index = (index + amount + slides.length) % slides.length;
       slides.forEach((slide, i) => {
         slide.classList.toggle('visible', i === index);
         slide.setAttribute('aria-hidden', String(i !== index));
       });
-      one('.figure-title').textContent = slides[index].dataset.label;
-      one('.figure-count').textContent = String(index + 1).padStart(2, '0');
+      one('.figure-title', caption).textContent = slides[index].dataset.label;
+      one('.figure-count', caption).textContent = String(index + 1).padStart(2, '0');
+      schedule();
     }
-    all('[data-shift]').forEach(el => el.addEventListener('click', () => shiftBy(Number(el.dataset.shift))));
+    setPaused(paused);
+    toggle.addEventListener('click', () => setPaused(!paused));
+    reduce.addEventListener('change', event => setPaused(event.matches));
+    document.addEventListener('visibilitychange', schedule);
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        schedule();
+      }).observe(gallery);
+    }
+    all('[data-shift]', gallery).forEach(el => el.addEventListener('click', () => shiftBy(Number(el.dataset.shift))));
+    gallery.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) setPaused(true);
+    });
     gallery.addEventListener('keydown', event => {
-      if (event.key === 'ArrowLeft') shiftBy(-1);
-      if (event.key === 'ArrowRight') shiftBy(1);
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      setPaused(true);
+      shiftBy(event.key === 'ArrowLeft' ? -1 : 1);
     });
     gallery.addEventListener('touchstart', event => {
       touch = event.touches.length === 1 ? event.touches[0] : null;
+      schedule();
     }, {passive: true});
+    gallery.addEventListener('touchcancel', () => {
+      touch = null;
+      schedule();
+    });
     gallery.addEventListener('touchend', event => {
       if (!touch) return;
       const dx = event.changedTouches[0].clientX - touch.clientX;
       const dy = event.changedTouches[0].clientY - touch.clientY;
-      if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) shiftBy(dx > 0 ? -1 : 1);
       touch = null;
+      if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) shiftBy(dx > 0 ? -1 : 1);
+      else schedule();
     });
-  }
-
-  const canvas = one('#trajectory');
-  if (canvas?.getContext('2d') && window.ResizeObserver && window.IntersectionObserver) {
-    root.classList.add('has-canvas');
-    const toggle = one('#motion-toggle');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    const pause = paused => {
-      canvas.dataset.paused = String(paused);
-      toggle.classList.toggle('paused', paused);
-      toggle.setAttribute('aria-label', paused ? 'Play simulation' : 'Pause simulation');
-    };
-    pause(reduce.matches);
-    reduce.addEventListener('change', event => pause(event.matches));
-    toggle.addEventListener('click', () => pause(canvas.dataset.paused !== 'true'));
-    all('[data-mode]').forEach(button => button.addEventListener('click', () => {
-      const stage = button.dataset.mode;
-      canvas.dataset.stage = stage;
-      all('[data-mode]').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
-      all('[data-caption]').forEach(el => el.hidden = el.dataset.caption !== stage);
-    }));
   }
 
   // Load only the requested video. All demo links still work without JavaScript.
