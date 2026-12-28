@@ -215,8 +215,8 @@ h2 { font-size: clamp(46px, 4.55vw, 80px); text-wrap: balance }
 .bio h2, .outreach h2 { font-size: clamp(38px, 3.55vw, 66px) }
 .bio-links { display: flex; flex-wrap: wrap; gap: 18px 32px; margin-top: 30px }
 .bio-links .text-link { gap: 12px }
-.outreach { grid-template-columns: 1.15fr .75fr; gap: 12% }
-.outreach img { width: 100%; height: auto; border-radius: 16px; object-fit: cover; object-position: center top; aspect-ratio: 1 }
+.outreach { grid-template-columns: 1fr .93fr; gap: 8% }
+.outreach .body-text { margin-top: 0 }
 .outreach h2 { max-width: 16em }
 #education {
   padding-block: clamp(70px, 7vw, 116px);
@@ -288,8 +288,6 @@ html:has(dialog[open]) { overflow: hidden }
   .vision-layout { grid-template-columns: 1fr 1.08fr; gap: 34px }
   .simulation { aspect-ratio: 1.1 }
   .about-layout { gap: 7% }
-  .outreach { gap: 8% }
-  .outreach img { aspect-ratio: .8 }
 }
 @media (max-width: 900px) {
   :root { --pad: 76px }
@@ -319,8 +317,7 @@ html:has(dialog[open]) { overflow: hidden }
   .project h3 { font-size: 26px }
   .about-layout { grid-template-columns: .75fr 1.25fr; align-items: start; gap: 6% }
   .portrait img { aspect-ratio: 2/3 }
-  .outreach { grid-template-columns: 1fr .8fr; gap: 5% }
-  .contact-grid { gap: 5% }
+  .outreach, .contact-grid { gap: 5% }
   .channels { gap: 18px }
   .foot-row { gap: 15px }
   .foot-row .to-top { margin-left: 10px }
@@ -383,7 +380,7 @@ html:has(dialog[open]) { overflow: hidden }
   .founder-portrait { width: min(78%, 340px) }
   .founder-portrait figcaption { margin-top: 16px; font-size: clamp(17px, 5vw, 24px) }
   .portrait img { aspect-ratio: 1 }
-  .outreach img { aspect-ratio: auto; max-height: 620px; object-fit: contain; width: 100%; height: auto }
+  .outreach { gap: 22px }
   .contact-grid h2 { font-size: clamp(60px, 13vw, 80px) }
   .foot-row { display: grid; grid-template-columns: auto 1fr auto; gap: 22px 15px }
   .foot-row .to-top { grid-area: 1 / 3 }
