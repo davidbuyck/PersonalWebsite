@@ -46,6 +46,9 @@
 .case h2 { font-size: clamp(40px, 3.7vw, 70px) }
 #cardiac { scroll-margin-top: calc(44px - var(--pad)) }
 #cardiac figure + div .body-text:first-child { margin-top: 0 }
+#cardiac figcaption { font: 500 clamp(14px,1vw,17px)/1.65 Manrope, Arial, sans-serif; letter-spacing: -.01em; text-transform: none; text-wrap: pretty }
+#cardiac figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+#cardiac figcaption a:hover { color: var(--fg) }
 .demo-link { display: block; border-radius: 14px }
 .demo-link .poster img { aspect-ratio: 10 / 7 }
 .demo-link:is(:hover, :focus-visible) .play-ring { background: var(--accent); color: var(--ink); border-color: transparent }
