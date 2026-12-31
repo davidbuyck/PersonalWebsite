@@ -96,7 +96,7 @@ h1 span, h2 span { color: var(--accent) }
 .art.visible { opacity: 1 }
 @media (min-width: 761px) {
   .art.neural { width: 92%; height: 92%; inset: 4% 0 auto auto }
-  .figure-title { min-width: calc(20ch + 2.5em) }
+  .figure-title { width: min(22vw, 36ch + 4.6em) }
 }
 .socials, .gallery-controls { position: absolute; bottom: clamp(38px, 6.5svh, 85px); display: flex; align-items: center; height: 48px }
 .socials { gap: 20px }
@@ -108,6 +108,7 @@ h1 span, h2 span { color: var(--accent) }
 .figure-count { color: var(--accent); font-size: 13px }
 .figure-line { width: 40px; height: 1px; background: #ffffff48 }
 .figure-name { display: grid; gap: 3px }
+.figure-title { white-space: normal; text-wrap: balance }
 .art-label { color: var(--muted); font: 500 10px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase }
 
 /* The robotics chapter */
@@ -281,6 +282,9 @@ html:has(dialog[open]) { overflow: hidden }
 @media (min-width: 761px) and (max-width: 1000px) {
   .art[data-label="Autonomous robotics"] { width: 92%; height: 92%; inset: 4% 0 auto auto }
 }
+@media (min-width: 901px) and (max-width: 1000px) {
+  .project .caption { font-size: 10px }
+}
 @media (max-width: 1100px) {
   :root { --margin: 5vw }
   .hero-inner { min-height: clamp(630px, 95svh, 880px) }
@@ -360,10 +364,9 @@ html:has(dialog[open]) { overflow: hidden }
   .artboard { position: relative; inset: 0; transform: none; width: 112vw; margin-left: 3vw; max-width: 740px }
   .art { mask-image: linear-gradient(0deg,transparent,black 6% 96%,transparent) }
   .art[data-label="Autonomous robotics"] { mask-image: linear-gradient(0deg,transparent,black 18% 99%,transparent) }
-  .gallery-controls { position: relative; inset: auto; width: 100%; margin-top: 16px; height: 44px }
+  .gallery-controls { position: relative; inset: auto; width: 100%; margin-top: 16px; height: 54px }
   .gallery-controls .icon-btn { width: 42px; height: 42px }
   .figure-caption { flex: 1; min-width: 0; justify-content: start; gap: 7px; letter-spacing: .07em; font-size: clamp(10px,2.6vw,12px) }
-  .figure-title { white-space: normal; text-wrap: balance }
   .socials { display: none }
   h2 { font-size: clamp(38px,8.5vw,54px) }
   .eyebrow { margin-bottom: 19px; font-size: 11px }

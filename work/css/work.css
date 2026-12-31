@@ -20,12 +20,13 @@
 #projects { border-top: 1px solid var(--line) }
 .project-links { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px }
 .project-links .eyebrow { margin: 0 }
+.project-links a, #cardiac .eyebrow, #approach .text-link { text-wrap: balance }
 .project-links a {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px;
   font-size: clamp(14px, 1.12vw, 17px); font-weight: 620; letter-spacing: -.02em; transition: color .2s;
 }
 .project-links a::after {
-  content: ""; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 1.5px 1.5px 0;
+  content: ""; flex: none; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 1.5px 1.5px 0;
   background: linear-gradient(45deg, transparent 45%, var(--accent) 46% 56%, transparent 57%);
   transition: translate .2s;
 }
@@ -95,7 +96,7 @@
   .focus-grid .eyebrow { letter-spacing: .09em }
   .project-links { display: block; padding-block: 30px 20px }
   .project-links .eyebrow { margin-bottom: 12px }
-  .project-links a { font-size: 16px; min-height: 52px }
+  .project-links a { font-size: 16px; min-height: 52px; padding-block: 12px }
   .project-links a + a { border-top: 1px solid var(--line) }
   .case .play-ring { width: 55px; height: 55px; font-size: 16px }
   .steps article { gap: 15px }
